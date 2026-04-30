@@ -1,35 +1,43 @@
 import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { DIMENSION_META } from '@/data/projectDetails'
+import { DIMENSION_META, getDimensionQuestion, getDimensionWeight } from '@/data/projectDetails'
 
 interface HexRadarProps {
   scores: number[]
   size?: number
   animated?: boolean
+  domainColor?: string
+  centerScore?: number
 }
 
-export default function HexRadar({ scores, size = 320, animated = true }: HexRadarProps) {
+export default function HexRadar({
+  scores,
+  size = 280,
+  animated = true,
+  domainColor = '#5E81AC',
+  centerScore,
+}: HexRadarProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
-  const center = size / 2
-  const radius = size * 0.38
-  const labelRadius = size * 0.46
+  const center = 150
+  const maxRadius = 110
+  const labelRadius = 132
   const angleStep = (Math.PI * 2) / 6
 
   const points = useMemo(() => {
     return scores.map((score, i) => {
       const angle = i * angleStep - Math.PI / 2
-      const r = (score / 100) * radius
+      const r = (score / 100) * maxRadius
       return [center + Math.cos(angle) * r, center + Math.sin(angle) * r]
     })
-  }, [scores, center, radius, angleStep])
+  }, [scores, center, maxRadius, angleStep])
 
   const axisPoints = useMemo(() => {
     return Array.from({ length: 6 }, (_, i) => {
       const angle = i * angleStep - Math.PI / 2
-      return [center + Math.cos(angle) * radius, center + Math.sin(angle) * radius]
+      return [center + Math.cos(angle) * maxRadius, center + Math.sin(angle) * maxRadius]
     })
-  }, [center, radius, angleStep])
+  }, [center, maxRadius, angleStep])
 
   const labelPositions = useMemo(() => {
     return Array.from({ length: 6 }, (_, i) => {
@@ -40,10 +48,24 @@ export default function HexRadar({ scores, size = 320, animated = true }: HexRad
 
   const polygonPoints = points.map((p) => p.join(',')).join(' ')
 
+  // Build fill color from domain color at 15% opacity
+  const fillRgba = useMemo(() => {
+    const hex = domainColor.replace('#', '')
+    const r = parseInt(hex.substring(0, 2), 16)
+    const g = parseInt(hex.substring(2, 4), 16)
+    const b = parseInt(hex.substring(4, 6), 16)
+    return `rgba(${r},${g},${b},0.15)`
+  }, [domainColor])
+
   const radarContent = (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible">
-      {/* Grid rings */}
-      {[0.33, 0.66, 1].map((scale, idx) => {
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 300 300"
+      className="overflow-visible"
+    >
+      {/* Concentric guide circles at 50% and 100% */}
+      {[0.5, 1].map((scale, idx) => {
         const ringPoints = axisPoints.map((p) => [
           center + (p[0] - center) * scale,
           center + (p[1] - center) * scale,
@@ -55,8 +77,9 @@ export default function HexRadar({ scores, size = 320, animated = true }: HexRad
             d={d}
             fill="none"
             stroke="#E8E6E1"
-            strokeWidth={0.8}
-            strokeDasharray={idx === 2 ? 'none' : '4 4'}
+            strokeWidth={0.5}
+            strokeDasharray={idx === 0 ? '3 3' : 'none'}
+            opacity={0.6}
           />
         )
       })}
@@ -77,13 +100,16 @@ export default function HexRadar({ scores, size = 320, animated = true }: HexRad
       {/* Data polygon */}
       <motion.polygon
         points={polygonPoints}
-        fill="rgba(94,129,172,0.10)"
-        stroke="#5E81AC"
+        fill={fillRgba}
+        stroke={domainColor}
         strokeWidth={2}
         strokeLinejoin="round"
-        initial={animated ? { opacity: 0, scale: 0.5 } : false}
+        initial={animated ? { opacity: 0, scale: 0 } : false}
         animate={animated ? { opacity: 1, scale: 1 } : false}
-        transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] as [number, number, number, number] }}
+        transition={{
+          duration: 0.9,
+          ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number],
+        }}
         style={{ transformOrigin: `${center}px ${center}px` }}
       />
 
@@ -93,14 +119,21 @@ export default function HexRadar({ scores, size = 320, animated = true }: HexRad
         const isHovered = hoveredIndex === i
         return (
           <g key={`vertex-${i}`}>
-            <circle
+            <motion.circle
               cx={p[0]}
               cy={p[1]}
               r={isHovered ? 8 : 5}
               fill={meta.color}
               stroke="white"
               strokeWidth={2}
-              style={{ transition: 'all 0.2s ease', cursor: 'pointer' }}
+              initial={animated ? { scale: 0 } : false}
+              animate={animated ? { scale: 1 } : false}
+              transition={{
+                duration: 0.5,
+                delay: 0.4 + i * 0.06,
+                ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number],
+              }}
+              style={{ cursor: 'pointer' }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             />
@@ -128,17 +161,21 @@ export default function HexRadar({ scores, size = 320, animated = true }: HexRad
         let dy = 0
 
         if (Math.abs(angle + Math.PI / 2) < 0.1) {
+          // top
           textAnchor = 'middle'
-          dy = -8
+          dy = -10
         } else if (Math.abs(angle - Math.PI / 2) < 0.1) {
+          // bottom
           textAnchor = 'middle'
-          dy = 14
+          dy = 18
         } else if (angle > -Math.PI / 2 && angle < Math.PI / 2) {
+          // right side
           textAnchor = 'start'
-          dx = 8
+          dx = 10
         } else {
+          // left side
           textAnchor = 'end'
-          dx = -8
+          dx = -10
         }
 
         return (
@@ -176,17 +213,31 @@ export default function HexRadar({ scores, size = 320, animated = true }: HexRad
         )
       })}
 
-      {/* Center label */}
-      <text
-        x={center}
-        y={center}
-        textAnchor="middle"
-        dominantBaseline="middle"
-        className="font-heading font-bold"
-        style={{ fontSize: 14, fill: '#2D2D2D', opacity: 0.15, pointerEvents: 'none' }}
-      >
-        HUES
-      </text>
+      {/* Center: large Spectrum Score number */}
+      {centerScore !== undefined && (
+        <g>
+          <text
+            x={center}
+            y={center - 4}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            className="font-heading font-bold"
+            style={{ fontSize: 22, fill: '#2D2D2D', pointerEvents: 'none' }}
+          >
+            {centerScore}
+          </text>
+          <text
+            x={center}
+            y={center + 12}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            className="font-body font-medium"
+            style={{ fontSize: 9, fill: '#8A8A8A', pointerEvents: 'none', letterSpacing: '0.08em' }}
+          >
+            SPECTRUM
+          </text>
+        </g>
+      )}
     </svg>
   )
 
@@ -198,10 +249,10 @@ export default function HexRadar({ scores, size = 320, animated = true }: HexRad
         <div
           className="absolute z-50 bg-charcoal text-white rounded-xl px-4 py-3 shadow-lg pointer-events-none"
           style={{
-            left: `${(labelPositions[hoveredIndex][0] / size) * 100}%`,
-            top: `${(labelPositions[hoveredIndex][1] / size) * 100}%`,
+            left: `${(labelPositions[hoveredIndex][0] / 300) * 100}%`,
+            top: `${(labelPositions[hoveredIndex][1] / 300) * 100}%`,
             transform: 'translate(-50%, -120%)',
-            minWidth: 160,
+            minWidth: 180,
           }}
         >
           <p className="font-heading font-semibold text-[13px]" style={{ color: DIMENSION_META[hoveredIndex].color }}>
@@ -211,7 +262,10 @@ export default function HexRadar({ scores, size = 320, animated = true }: HexRad
             Score: {scores[hoveredIndex]} / 100
           </p>
           <p className="text-[11px] text-white/50 mt-0.5">
-            Weight: {DIMENSION_META[hoveredIndex].weight}%
+            Weight: {getDimensionWeight(hoveredIndex)}%
+          </p>
+          <p className="text-[11px] text-white/60 mt-1.5 pt-1.5 border-t border-white/10 leading-relaxed">
+            {getDimensionQuestion(hoveredIndex)}
           </p>
         </div>
       )}

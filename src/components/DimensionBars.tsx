@@ -1,20 +1,11 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, Shield, Lightbulb, Users, Puzzle, TrendingUp, BrainCircuit } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { motion, AnimatePresence, useInView } from 'framer-motion'
+import { ChevronDown, Shield, Lightbulb, Users, Puzzle, Briefcase, BrainCircuit } from 'lucide-react'
 import type { ProjectDetailData } from '@/data/projectDetails'
-import { DIMENSION_META } from '@/data/projectDetails'
+import { DIMENSION_META, getDimensionQuestion } from '@/data/projectDetails'
 
 interface DimensionBarsProps {
   project: ProjectDetailData
-}
-
-const QUESTIONS: Record<string, string> = {
-  securityEase: 'How safe and easy is it to use?',
-  innovation: 'How innovative and unique is this project?',
-  communityVitality: 'Is the community active and helpful?',
-  ecosystem: 'Does it integrate well with other tools?',
-  business: 'Can this drive real business value?',
-  aiNative: 'How deeply integrated with AI capabilities?',
 }
 
 const ICONS = [
@@ -22,9 +13,43 @@ const ICONS = [
   Users,
   Lightbulb,
   Puzzle,
-  TrendingUp,
+  Briefcase,
   BrainCircuit,
 ]
+
+function AnimatedScore({ target, color, delay }: { target: number; color: string; delay: number }) {
+  const [display, setDisplay] = useState(0)
+  const ref = useRef<HTMLSpanElement>(null)
+  const isInView = useInView(ref, { once: true, margin: '-40px' })
+
+  useEffect(() => {
+    if (!isInView) return
+    let start = 0
+    const duration = 1200
+    const startTime = performance.now() + delay
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime
+      if (elapsed < 0) {
+        requestAnimationFrame(tick)
+        return
+      }
+      const progress = Math.min(elapsed / duration, 1)
+      const ease = 1 - Math.pow(1 - progress, 3)
+      setDisplay(Math.round(start + (target - start) * ease))
+      if (progress < 1) {
+        requestAnimationFrame(tick)
+      }
+    }
+    requestAnimationFrame(tick)
+  }, [isInView, target, delay])
+
+  return (
+    <span ref={ref} className="font-mono font-semibold text-[16px]" style={{ color }}>
+      {display}
+    </span>
+  )
+}
 
 export default function DimensionBars({ project }: DimensionBarsProps) {
   const [expanded, setExpanded] = useState<string | null>(null)
@@ -37,7 +62,7 @@ export default function DimensionBars({ project }: DimensionBarsProps) {
       index: i,
       score: data.score,
       evidence: data.evidence,
-      question: QUESTIONS[meta.key],
+      question: getDimensionQuestion(i),
       Icon: ICONS[i],
     }
   })
@@ -80,9 +105,7 @@ export default function DimensionBars({ project }: DimensionBarsProps) {
 
               <div className="flex items-center gap-3 shrink-0">
                 <div className="text-right">
-                  <span className="font-mono font-semibold text-[16px]" style={{ color: dim.color }}>
-                    {dim.score}
-                  </span>
+                  <AnimatedScore target={dim.score} color={dim.color} delay={dim.index * 100} />
                 </div>
                 <motion.div
                   animate={{ rotate: isOpen ? 180 : 0 }}
@@ -101,7 +124,11 @@ export default function DimensionBars({ project }: DimensionBarsProps) {
                   style={{ backgroundColor: dim.color }}
                   initial={{ width: 0 }}
                   animate={{ width: `${dim.score}%` }}
-                  transition={{ duration: 0.8, delay: dim.index * 0.08, ease: [0.19, 1, 0.22, 1] as [number, number, number, number] }}
+                  transition={{
+                    duration: 0.8,
+                    delay: dim.index * 0.1,
+                    ease: [0.19, 1, 0.22, 1] as [number, number, number, number],
+                  }}
                 />
               </div>
             </div>
