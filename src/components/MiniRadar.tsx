@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
 
 const DIMENSION_COLORS = [
-  '#E07A5F', // Buildability
-  '#81B29A', // Community
-  '#5E81AC', // Trust
-  '#E9C46A', // Popularity
-  '#B8A9C9', // Sustainability
-  '#C8553D', // Composability
+  '#5E81AC', // Security & Ease
+  '#81B29A', // Community Vitality
+  '#E07A5F', // Innovation
+  '#B8A9C9', // Ecosystem
+  '#E9C46A', // Business Potential
+  '#C8553D', // AI Native
 ]
 
 interface MiniRadarProps {
