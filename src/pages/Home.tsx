@@ -270,7 +270,7 @@ function HeroSection() {
               {quickTags.map((tag) => (
                 <button
                   key={tag}
-                  onClick={() => navigate(`/discover?q=${encodeURIComponent(tag)}`)}
+                  onClick={() => setIdea(tag)}
                   className="px-3 py-1.5 text-sm rounded-full border border-[#E5E5E5] bg-white transition-colors duration-200 hover:bg-[#F5F5F5]"
                   style={{ color: '#666' }}
                 >
