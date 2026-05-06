@@ -24,14 +24,63 @@ import {
 import HexRadar from '@/components/HexRadar'
 import DimensionBars from '@/components/DimensionBars'
 import MiniRadar from '@/components/MiniRadar'
+import UsedButton from '@/components/UsedButton'
+import SaveButton from '@/components/SaveButton'
+import StarRating from '@/components/StarRating'
+import GiscusComments from '@/components/GiscusComments'
 import {
   projectDetails,
   getProjectScoresArray,
   DIMENSION_META,
   DOMAIN_COLORS,
   DOMAIN_LABELS,
+  type ProjectDetailData,
 } from '@/data/projectDetails'
-import type { ProjectDetailData } from '@/data/projectDetails'
+import { getProjectArchetypeWithConfidence } from '@/data/projectArchetypes'
+
+/* ------------------------------------------------------------------ */
+/*  Archetype Badge — project personality tag                         */
+/* ------------------------------------------------------------------ */
+function ArchetypeBadge({ project }: { project: ProjectDetailData }) {
+  // Convert project dimension scores to the format expected by archetype system
+  const dimensionScores = {
+    securityEase: project.securityEase.score,
+    innovation: project.innovation.score,
+    communityVitality: project.communityVitality.score,
+    ecosystem: project.ecosystem.score,
+    business: project.business.score,
+    aiNative: project.aiNative.score,
+  }
+  const { archetype } = getProjectArchetypeWithConfidence(dimensionScores)
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.4, delay: 0.3 }}
+      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border cursor-default"
+      style={{
+        backgroundColor: archetype.bgColor,
+        borderColor: archetype.borderColor,
+        color: archetype.textColor,
+      }}
+      title={archetype.description}
+    >
+      <span className="text-base">{archetype.emoji}</span>
+      <div className="flex items-center gap-1.5">
+        <span className="font-heading font-semibold text-[13px] tracking-wide">
+          {archetype.labelEn} · {archetype.label}
+        </span>
+        <span
+          className="text-[10px] font-mono px-1 py-0.5 rounded"
+          style={{ backgroundColor: archetype.color + '20', color: archetype.color }}
+        >
+          {archetype.rarityLabel}
+        </span>
+      </div>
+    </motion.div>
+  )
+}
 
 /* ------------------------------------------------------------------ */
 /*  Animated counter                                                  */
@@ -283,6 +332,11 @@ export default function ProjectDetail() {
               </div>
               <p className="text-body-lg text-muted-charcoal">{project.tagline}</p>
 
+              {/* Archetype Badge */}
+              <div className="mt-2 mb-1">
+                <ArchetypeBadge project={project} />
+              </div>
+
               {/* Tags */}
               <div className="flex flex-wrap gap-2 mt-3">
                 {project.tags.map((tag) => (
@@ -315,6 +369,8 @@ export default function ProjectDetail() {
                   <Plus className="w-4 h-4" />
                   Add to Compare
                 </button>
+                <UsedButton projectId={id} />
+                <SaveButton projectId={id} />
               </div>
             </div>
 
@@ -527,6 +583,16 @@ export default function ProjectDetail() {
           </div>
         </motion.section>
 
+        {/* Star Rating */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5 }}
+        >
+          <StarRating projectId={id} />
+        </motion.div>
+
         {/* Showcase Section */}
         <motion.section
           initial={{ opacity: 0, y: 30 }}
@@ -609,6 +675,9 @@ export default function ProjectDetail() {
             View on GitHub
           </a>
         </motion.div>
+
+        {/* Giscus Comments */}
+        <GiscusComments />
       </div>
     </div>
   )

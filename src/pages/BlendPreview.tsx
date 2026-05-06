@@ -11,6 +11,12 @@ import {
   Download,
   Loader2,
   Zap,
+  CheckCircle2,
+  MessageSquare,
+  Shield,
+  Palette,
+  Search,
+  Code2,
 } from 'lucide-react'
 
 const easeOutExpo: [number, number, number, number] = [0.19, 1, 0.22, 1]
@@ -127,6 +133,7 @@ function ToolNode({
 export default function BlendPreview() {
   const [email, setEmail] = useState('')
   const [joined, setJoined] = useState(false)
+  const [toast, setToast] = useState(false)
   const [dotCount, setDotCount] = useState(0)
 
   useEffect(() => {
@@ -266,28 +273,49 @@ export default function BlendPreview() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
                 icon: <Wand2 className="w-7 h-7 text-coral-500" />,
                 title: 'Compose',
-                desc: 'AI analyzes your idea and picks the right tools — frontend, backend, database, auth, and hosting — all matched to your needs.',
+                desc: 'AI analyzes your idea and picks the right tools — frontend, backend, database, auth, and hosting — all matched to your needs, skill level, and scale.',
                 color: 'coral',
                 delay: 0,
               },
               {
                 icon: <GitMerge className="w-7 h-7 text-sage-400" />,
                 title: 'Blend',
-                desc: 'Intelligent compatibility checking ensures everything works together. API mappings, data flow, and integration points visualized.',
+                desc: 'Intelligent compatibility checking ensures everything works together. API mappings, data flow diagrams, and integration points are visualized before you write a single line of code.',
                 color: 'sage',
-                delay: 0.2,
+                delay: 0.1,
               },
               {
                 icon: <Download className="w-7 h-7 text-slate-500" />,
                 title: 'Bootstrap',
-                desc: 'Download a ready-to-run starter kit in minutes. Environment variables, Docker configs, and a working hello-world included.',
+                desc: 'Download a ready-to-run starter kit in minutes. Environment variables, Docker configs, database schemas, and a working hello-world app are all included and pre-wired.',
                 color: 'slate',
+                delay: 0.2,
+              },
+              {
+                icon: <MessageSquare className="w-7 h-7 text-lavender-400" />,
+                title: 'Collaborate',
+                desc: 'Share your stack with teammates and get feedback in real time. Comment on tool choices, suggest alternatives, and iterate together as a team before committing to the build.',
+                color: 'lavender',
+                delay: 0.3,
+              },
+              {
+                icon: <Shield className="w-7 h-7 text-rose-600" />,
+                title: 'Validate',
+                desc: 'Security and compliance checks run automatically on your chosen stack. Know exactly what vulnerabilities exist and how to address them before you ship to production.',
+                color: 'rose',
                 delay: 0.4,
+              },
+              {
+                icon: <Palette className="w-7 h-7 text-amber-300" />,
+                title: 'Customize',
+                desc: 'Fine-tune every aspect of your stack. Swap tools, adjust configurations, and preview the impact in real time. Export to JSON, YAML, or Terraform for infrastructure-as-code workflows.',
+                color: 'amber',
+                delay: 0.5,
               },
             ].map((feature) => (
               <motion.div
@@ -316,7 +344,13 @@ export default function BlendPreview() {
                       ? 'bg-coral-light'
                       : feature.color === 'sage'
                         ? 'bg-community-light'
-                        : 'bg-trust-light'
+                        : feature.color === 'lavender'
+                          ? 'bg-ecosystem-light'
+                          : feature.color === 'rose'
+                            ? 'bg-innovation-light'
+                            : feature.color === 'amber'
+                              ? 'bg-business-light'
+                              : 'bg-trust-light'
                   }`}
                 >
                   {feature.icon}
@@ -333,8 +367,101 @@ export default function BlendPreview() {
         </div>
       </section>
 
-      {/* ─── Preview Demo ─── */}
+      {/* ─── How It Works ─── */}
       <section className="py-16 md:py-24 bg-soft-cream">
+        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, ease: easeOutExpo }}
+            className="text-center mb-14"
+          >
+            <h2 className="text-display-md text-charcoal">
+              How It Works
+            </h2>
+            <p className="text-body-lg text-muted-charcoal mt-3">
+              From idea to deployed stack in three simple steps
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            {/* Connecting line (desktop only) */}
+            <div className="hidden md:block absolute top-[60px] left-[20%] right-[20%] h-[2px] bg-pale-gray">
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: '100%' }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, delay: 0.3, ease: easeSmooth }}
+                className="h-full bg-warm-coral/30"
+              />
+            </div>
+
+            {[
+              {
+                step: '01',
+                icon: <MessageSquare className="w-6 h-6 text-warm-coral" />,
+                title: 'Describe Your Idea',
+                desc: 'Tell Blend what you want to build in plain English. Describe your users, features, and any tools you already have in mind. The more detail, the better the recommendation.',
+                delay: 0,
+              },
+              {
+                step: '02',
+                icon: <Search className="w-6 h-6 text-sage-accent" />,
+                title: 'Review Your Stack',
+                desc: 'Blend analyzes thousands of open-source tools and generates a curated stack matched to your exact needs. See compatibility scores, integration guides, and cost estimates at a glance.',
+                delay: 0.2,
+              },
+              {
+                step: '03',
+                icon: <Code2 className="w-6 h-6 text-slate-500" />,
+                title: 'Deploy & Build',
+                desc: 'Download a fully configured starter kit with all integrations pre-wired. Run a single command to start development locally, or deploy straight to the cloud with zero additional setup.',
+                delay: 0.4,
+              },
+            ].map((step) => (
+              <motion.div
+                key={step.step}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: 0.6,
+                  delay: step.delay,
+                  ease: easeOutExpo,
+                }}
+                className="flex flex-col items-center text-center relative z-10"
+              >
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.5,
+                    delay: step.delay + 0.15,
+                    ease: easeBounce,
+                  }}
+                  className="w-[72px] h-[72px] rounded-full bg-white border-2 border-pale-gray shadow-card flex items-center justify-center mb-5"
+                >
+                  {step.icon}
+                </motion.div>
+                <span className="text-mono-sm text-warm-coral font-semibold mb-2">
+                  Step {step.step}
+                </span>
+                <h3 className="text-h3 text-charcoal mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-body text-muted-charcoal max-w-[320px]">
+                  {step.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Preview Demo ─── */}
+      <section className="py-16 md:py-24">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -552,8 +679,51 @@ export default function BlendPreview() {
               you&apos;re lucky.
             </p>
           </motion.div>
+
+          <AnimatePresence>
+            {toast && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="mt-6 inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-sage-accent/10 border border-sage-accent/30"
+              >
+                <CheckCircle2 className="w-5 h-5 text-sage-accent shrink-0" />
+                <span className="text-body-sm text-sage-accent font-medium">
+                  You will be notified as soon as Blend is ready!
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
+
+      {/* ─── Toast Notification ─── */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            transition={{ duration: 0.4, ease: easeOutExpo }}
+            className="fixed bottom-6 right-6 z-50"
+          >
+            <div className="flex items-center gap-3 bg-charcoal text-white px-5 py-3.5 rounded-xl shadow-lg">
+              <CheckCircle2 className="w-5 h-5 text-sage-accent shrink-0" />
+              <span className="text-body-sm font-medium">
+                We will notify you when Blend launches!
+              </span>
+              <button
+                onClick={() => setToast(false)}
+                className="ml-2 text-light-gray hover:text-white transition-colors"
+              >
+                <Zap className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

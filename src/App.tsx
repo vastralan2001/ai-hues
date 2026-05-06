@@ -8,7 +8,10 @@ import Discover from '@/pages/Discover'
 import ProjectDetail from '@/pages/ProjectDetail'
 import Showcase from '@/pages/Showcase'
 import Articles from '@/pages/Articles'
+import ArticleDetail from '@/pages/ArticleDetail'
 import BlendPreview from '@/pages/BlendPreview'
+import ShowcaseDetail from '@/pages/ShowcaseDetail'
+import Saved from '@/pages/Saved'
 
 function PageWrapper({ children }: { children: ReactNode }) {
   return (
@@ -64,6 +67,14 @@ export default function App() {
               }
             />
             <Route
+              path="/showcase/:id"
+              element={
+                <PageWrapper>
+                  <ShowcaseDetail />
+                </PageWrapper>
+              }
+            />
+            <Route
               path="/articles"
               element={
                 <PageWrapper>
@@ -72,10 +83,26 @@ export default function App() {
               }
             />
             <Route
+              path="/article/:id"
+              element={
+                <PageWrapper>
+                  <ArticleDetail />
+                </PageWrapper>
+              }
+            />
+            <Route
               path="/blend"
               element={
                 <PageWrapper>
                   <BlendPreview />
+                </PageWrapper>
+              }
+            />
+            <Route
+              path="/saved"
+              element={
+                <PageWrapper>
+                  <Saved />
                 </PageWrapper>
               }
             />

@@ -110,6 +110,24 @@
   }
 }
 
+@layer components {
+  .article-body p {
+    @apply text-body text-muted-charcoal leading-relaxed mb-5;
+  }
+
+  .article-body strong {
+    @apply text-charcoal font-semibold;
+  }
+
+  .article-body ul {
+    @apply list-disc list-inside space-y-2 mt-4 mb-6 pl-2;
+  }
+
+  .article-body li {
+    @apply text-body text-muted-charcoal leading-relaxed;
+  }
+}
+
 @layer utilities {
   .text-display-xl {
     @apply font-heading font-bold text-[40px] leading-[1.05] tracking-[-0.02em] md:text-[56px] lg:text-[72px];

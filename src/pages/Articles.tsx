@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Clock, Mail } from 'lucide-react'
 
@@ -123,6 +124,7 @@ const easeSmooth: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94]
 const easeBounce: [number, number, number, number] = [0.34, 1.56, 0.64, 1]
 
 export default function Articles() {
+  const navigate = useNavigate()
   const [activeCategory, setActiveCategory] = useState('All')
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
@@ -244,7 +246,10 @@ export default function Articles() {
                 </div>
               </div>
 
-              <button className="mt-2 inline-flex items-center gap-2 self-start bg-warm-coral text-white font-heading font-medium text-[16px] px-7 py-3.5 rounded-xl transition-all duration-200 hover:bg-coral-hover hover:-translate-y-[1px] hover:shadow-[0_4px_16px_rgba(224,122,95,0.25)] active:translate-y-0">
+              <button
+                onClick={() => navigate(`/article/${featuredArticle.id}`)}
+                className="mt-2 inline-flex items-center gap-2 self-start bg-warm-coral text-white font-heading font-medium text-[16px] px-7 py-3.5 rounded-xl transition-all duration-200 hover:bg-coral-hover hover:-translate-y-[1px] hover:shadow-[0_4px_16px_rgba(224,122,95,0.25)] active:translate-y-0"
+              >
                 Read Article
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -273,6 +278,7 @@ export default function Articles() {
                     delay: index * 0.08,
                     ease: easeSmooth,
                   }}
+                  onClick={() => navigate(`/article/${article.id}`)}
                   className="group bg-white rounded-[16px] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-250 hover:-translate-y-[3px] cursor-pointer"
                 >
                   {/* Image with category badge */}

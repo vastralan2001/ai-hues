@@ -16,8 +16,11 @@ import {
   Layers,
   SlidersHorizontal,
   RotateCcw,
+  ThumbsUp,
 } from 'lucide-react'
 import MiniRadar from '@/components/MiniRadar'
+import SaveButton from '@/components/SaveButton'
+import { useUsedProjects } from '@/hooks/useUsedProjects'
 import {
   projects,
   HUE_COLORS,
@@ -653,6 +656,9 @@ function ProjectCard({ project }: { project: Project }) {
   const scores = scoreArrayFromProject(project)
   const spectrumScore = calculateSpectrumScore(project.scores)
   const [isHovered, setIsHovered] = useState(false)
+  const { isUsed, getProjectCount } = useUsedProjects()
+  const used = isUsed(project.id)
+  const usedCount = getProjectCount(project.id)
 
   const topDim = Object.entries(project.scores).reduce((a, b) =>
     project.scores[a[0] as keyof typeof project.scores] > project.scores[b[0] as keyof typeof project.scores] ? a : b
@@ -709,14 +715,15 @@ function ProjectCard({ project }: { project: Project }) {
               {project.name}
             </h4>
           </div>
-          {/* Mini Radar */}
-          <div className="flex-shrink-0">
+          {/* Mini Radar + Save */}
+          <div className="flex-shrink-0 flex flex-col items-center gap-1">
             <motion.div
               animate={isHovered ? { scale: 1.08 } : { scale: 1 }}
               transition={{ duration: 0.3 }}
             >
               <MiniRadar scores={scores} size={72} animated={false} />
             </motion.div>
+            <SaveButton projectId={project.id} size="sm" />
           </div>
         </div>
 
@@ -782,7 +789,13 @@ function ProjectCard({ project }: { project: Project }) {
             View Details
             <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
           </Link>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
+            {used && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#81B29A]/15 text-[#81B29A] text-[11px] font-medium">
+                <ThumbsUp className="w-3 h-3" />
+                {usedCount.toLocaleString()} builders
+              </span>
+            )}
             <span
               className="inline-flex items-center px-2 py-0.5 rounded-md font-mono font-semibold text-[14px]"
               style={{

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Filter } from 'lucide-react'
 
@@ -119,6 +120,7 @@ const easeBounce: [number, number, number, number] = [0.34, 1.56, 0.64, 1]
 export default function Showcase() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [statsVisible, setStatsVisible] = useState(false)
+  const navigate = useNavigate()
 
   const filteredStories =
     activeCategory === 'All'
@@ -278,6 +280,7 @@ export default function Showcase() {
                 transition={{ duration: 0.5, delay: 0.7 }}
                 whileHover={{ y: -1, boxShadow: '0 4px 16px rgba(224,122,95,0.25)' }}
                 whileTap={{ y: 0 }}
+                onClick={() => navigate('/showcase/0')}
                 className="mt-2 inline-flex items-center gap-2 self-start bg-warm-coral text-white font-heading font-medium text-[16px] px-7 py-3.5 rounded-xl transition-colors duration-200 hover:bg-coral-hover"
               >
                 Read the full story
@@ -381,7 +384,10 @@ export default function Showcase() {
                       ))}
                     </div>
 
-                    <button className="mt-2 inline-flex items-center gap-1 text-body-sm text-warm-coral font-medium hover:text-coral-hover transition-colors duration-200 self-start">
+                    <button
+                      onClick={() => navigate(`/showcase/${story.id}`)}
+                      className="mt-2 inline-flex items-center gap-1 text-body-sm text-warm-coral font-medium hover:text-coral-hover transition-colors duration-200 self-start"
+                    >
                       Read story
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -424,6 +430,7 @@ export default function Showcase() {
               boxShadow: '0 0 20px rgba(224,122,95,0.3)',
             }}
             whileTap={{ y: 0 }}
+            onClick={() => navigate('/blend')}
             className="mt-8 inline-flex items-center gap-2 bg-warm-coral text-white font-heading font-medium text-[16px] px-8 py-4 rounded-xl transition-colors duration-200 hover:bg-coral-hover"
           >
             Submit Your Story

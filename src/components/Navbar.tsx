@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Sparkles } from 'lucide-react'
+import { Menu, X, Sparkles, Heart } from 'lucide-react'
+import { useSaved } from '@/hooks/useSaved'
 
 const navLinks = [
   { label: 'Discover', path: '/discover' },
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
+  const { saved } = useSaved()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10)
@@ -92,6 +94,28 @@ export default function Navbar() {
               </Link>
             )
           })}
+          <Link
+            to="/saved"
+            className={`relative font-body font-medium text-[15px] transition-colors duration-200 no-underline inline-flex items-center gap-1.5 ${
+              location.pathname === '/saved'
+                ? 'text-warm-coral'
+                : 'text-muted-charcoal hover:text-warm-coral'
+            }`}
+          >
+            <Heart className="w-4 h-4" />
+            Saved
+            {saved.length > 0 && (
+              <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-warm-coral text-white text-[10px] font-semibold">
+                {saved.length}
+              </span>
+            )}
+            {location.pathname === '/saved' && (
+              <motion.span
+                layoutId="nav-underline"
+                className="absolute left-0 right-0 -bottom-[6px] h-[2px] bg-warm-coral"
+              />
+            )}
+          </Link>
         </nav>
 
         {/* CTA Button */}
@@ -139,6 +163,20 @@ export default function Navbar() {
                 </Link>
               )
             })}
+            <Link
+              to="/saved"
+              className={`font-body font-medium text-[16px] py-2 no-underline inline-flex items-center gap-2 ${
+                location.pathname === '/saved' ? 'text-warm-coral' : 'text-muted-charcoal'
+              }`}
+            >
+              <Heart className="w-4 h-4" />
+              Saved
+              {saved.length > 0 && (
+                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-warm-coral text-white text-[10px] font-semibold">
+                  {saved.length}
+                </span>
+              )}
+            </Link>
             <button
               onClick={() => navigate('/discover')}
               className="mt-4 inline-flex items-center justify-center gap-2 bg-warm-coral text-white font-heading font-medium text-[14px] px-5 py-3 rounded-xl"
