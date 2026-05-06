@@ -369,8 +369,8 @@ export default function ProjectDetail() {
                   <Plus className="w-4 h-4" />
                   Add to Compare
                 </button>
-                <UsedButton projectId={id} />
-                <SaveButton projectId={id} />
+                <UsedButton projectId={id || ''} />
+                <SaveButton projectId={id || ''} />
               </div>
             </div>
 
@@ -590,7 +590,7 @@ export default function ProjectDetail() {
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5 }}
         >
-          <StarRating projectId={id} />
+          <StarRating projectId={id || ''} />
         </motion.div>
 
         {/* Showcase Section */}

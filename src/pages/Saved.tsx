@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Heart, ArrowRight, Trash2, Compass } from 'lucide-react'
 import { useSaved } from '@/hooks/useSaved'
 import { projectDetails, getProjectScoresArray, DOMAIN_COLORS, DOMAIN_LABELS } from '@/data/projectDetails'
-import { HUE_COLORS, HUE_LABELS } from '@/data/projects'
+import { HUE_COLORS } from '@/data/projects'
 import MiniRadar from '@/components/MiniRadar'
 
 /* ── domain tabs ── */
