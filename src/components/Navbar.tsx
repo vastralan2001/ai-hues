@@ -4,11 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Sparkles } from 'lucide-react'
 
 const navLinks = [
-  { label: 'Home', path: '/' },
   { label: 'Discover', path: '/discover' },
   { label: 'Showcase', path: '/showcase' },
   { label: 'Articles', path: '/articles' },
-  { label: 'Blend', path: '/blend' },
+  { label: 'Blend', path: '/blend', soon: true },
 ]
 
 export default function Navbar() {
@@ -40,10 +39,18 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-0 no-underline">
           <span className="font-heading font-semibold text-[20px] text-charcoal">
-            AI
+            AI_H
           </span>
-          <span className="font-heading font-semibold text-[20px] text-warm-coral">
-            _Hues
+          <span
+            className="inline-block rounded-full mx-[1px]"
+            style={{
+              width: 8,
+              height: 8,
+              backgroundColor: '#E07A5F',
+            }}
+          />
+          <span className="font-heading font-semibold text-[20px] text-charcoal">
+            ues
           </span>
         </Link>
 
@@ -61,7 +68,21 @@ export default function Navbar() {
                     : 'text-muted-charcoal hover:text-warm-coral'
                 }`}
               >
-                {link.label}
+                <span className="inline-flex items-center gap-1">
+                  {link.label}
+                  {link.soon && (
+                    <sup
+                      className="px-1 rounded font-medium"
+                      style={{
+                        fontSize: 9,
+                        backgroundColor: '#F2CC8F',
+                        color: '#8B6914',
+                      }}
+                    >
+                      Soon
+                    </sup>
+                  )}
+                </span>
                 {isActive && (
                   <motion.span
                     layoutId="nav-underline"
@@ -114,7 +135,7 @@ export default function Navbar() {
                     isActive ? 'text-warm-coral' : 'text-muted-charcoal'
                   }`}
                 >
-                  {link.label}
+                  {link.soon ? 'Blend Soon' : link.label}
                 </Link>
               )
             })}

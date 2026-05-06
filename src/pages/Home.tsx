@@ -144,12 +144,22 @@ const stats = [
 ]
 
 /* ------------------------------------------------------------------ */
+/*  Quick tag suggestions                                             */
+/* ------------------------------------------------------------------ */
+const quickTags = [
+  'AI chatbot for my shop',
+  'Personal finance tracker',
+  'Portfolio website',
+  'Blog with newsletters',
+  'Discord bot',
+]
+
+/* ------------------------------------------------------------------ */
 /*  Hero Section                                                      */
 /* ------------------------------------------------------------------ */
 function HeroSection() {
   const navigate = useNavigate()
   const [idea, setIdea] = useState('')
-  const [focused, setFocused] = useState(false)
   const [shake, setShake] = useState(false)
 
   const handleSubmit = () => {
@@ -163,96 +173,137 @@ function HeroSection() {
 
   return (
     <section
-      className="relative min-h-[100dvh] min-h-[700px] flex flex-col items-center justify-center px-4 pt-[72px]"
-      style={{
-        backgroundImage: `url('/hero-abstract-hues.jpg')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed',
-      }}
+      className="relative min-h-[100dvh] min-h-[700px] flex items-center px-4 pt-[72px]"
+      style={{ backgroundColor: '#FAF9F7' }}
     >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-[rgba(250,249,247,0.88)]" />
+      <div className="max-w-[1280px] mx-auto w-full py-12 md:py-20">
+        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-12">
+          {/* Left Column */}
+          <div className="w-full md:w-[55%]">
+            {/* Label */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
+              className="uppercase tracking-[0.1em] text-[12px] font-medium mb-4"
+              style={{ color: '#9B9B9B' }}
+            >
+              For the builders who are just getting started
+            </motion.p>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-[800px] w-full text-center">
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.19, 1, 0.22, 1] as [number, number, number, number] }}
-          className="text-display-xl text-charcoal"
-        >
-          Beyond Stars, Into Hues
-        </motion.h1>
-
-        {/* Separator */}
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: 60 }}
-          transition={{ duration: 0.4, delay: 0.6, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
-          className="h-[2px] bg-warm-coral mx-auto mt-6"
-        />
-
-        {/* Subheadline */}
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.8, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
-          className="text-body-lg text-muted-charcoal max-w-[560px] mx-auto mt-6"
-        >
-          Where Repos Blend — discover, evaluate, and build with open-source tools that match your idea. No CS degree required.
-        </motion.p>
-
-        {/* Idea Spark Input */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 1.0, ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number] }}
-          className={`mt-10 max-w-[680px] mx-auto ${shake ? 'animate-shake' : ''}`}
-        >
-          <div
-            className={`bg-white rounded-[20px] border-2 transition-all duration-200 ${
-              focused ? 'border-warm-coral shadow-[0_0_0_4px_rgba(224,122,95,0.15)]' : 'border-pale-gray'
-            }`}
-          >
-            <div className="flex items-start gap-4 p-6">
-              <Sparkles className="w-6 h-6 text-warm-coral mt-1 shrink-0" />
-              <textarea
-                value={idea}
-                onChange={(e) => setIdea(e.target.value)}
-                onFocus={() => setFocused(true)}
-                onBlur={() => setFocused(false)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault()
-                    handleSubmit()
-                  }
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.19, 1, 0.22, 1] as [number, number, number, number] }}
+              className="text-[36px] sm:text-[42px] md:text-[48px] lg:text-[52px] font-bold leading-[1.15] mb-5"
+            >
+              <span style={{ color: '#2D2D2D' }}>Turn Your Ideas</span>
+              <br />
+              <span style={{ color: '#2D2D2D' }}>Into </span>
+              <span
+                className="inline"
+                style={{
+                  background: 'linear-gradient(90deg, #E07A5F, #81B29A, #B8A9C9, #E9C46A)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
                 }}
-                placeholder="I want to build a community platform for pet owners with photo sharing and event planning..."
-                className="flex-1 bg-transparent resize-none outline-none text-body text-charcoal placeholder:text-light-gray min-h-[80px]"
-              />
-              <button
-                onClick={handleSubmit}
-                className="w-12 h-12 rounded-full bg-warm-coral text-white flex items-center justify-center shrink-0 transition-all duration-200 hover:bg-coral-hover hover:scale-105 active:scale-100"
-                aria-label="Find projects"
               >
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
+                Open-Source Reality
+              </span>
+            </motion.h1>
+
+            {/* Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
+              className="text-[16px] leading-relaxed mb-8"
+              style={{ color: '#6B6B6B', maxWidth: 480 }}
+            >
+              Type your idea in plain English. We'll find the perfect open-source projects to bring it to life — even if you've never written a line of code.
+            </motion.p>
+
+            {/* Input Row */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.6, ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number] }}
+              className={`mb-5 ${shake ? 'animate-shake' : ''}`}
+            >
+              <div
+                className="flex items-center gap-3 bg-white border border-[#E5E5E5] rounded-full px-4 py-2.5 shadow-sm"
+              >
+                <Sparkles className="w-4 h-4 shrink-0" style={{ color: '#E07A5F' }} />
+                <input
+                  type="text"
+                  value={idea}
+                  onChange={(e) => setIdea(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      handleSubmit()
+                    }
+                  }}
+                  placeholder="I want to build a..."
+                  className="flex-1 bg-transparent outline-none text-[15px] text-[#2D2D2D] placeholder:italic placeholder:text-[#999]"
+                />
+                <button
+                  onClick={handleSubmit}
+                  className="inline-flex items-center gap-1.5 shrink-0 text-white text-sm font-medium px-4 py-2 rounded-full transition-all duration-200 hover:opacity-90 active:scale-95"
+                  style={{ backgroundColor: '#E07A5F' }}
+                >
+                  Find Projects
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Quick Tags */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.8, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
+              className="flex flex-wrap gap-2"
+            >
+              {quickTags.map((tag) => (
+                <button
+                  key={tag}
+                  onClick={() => navigate(`/discover?q=${encodeURIComponent(tag)}`)}
+                  className="px-3 py-1.5 text-sm rounded-full border border-[#E5E5E5] bg-white transition-colors duration-200 hover:bg-[#F5F5F5]"
+                  style={{ color: '#666' }}
+                >
+                  {tag}
+                </button>
+              ))}
+            </motion.div>
           </div>
-          <p className="text-caption text-light-gray mt-3 text-left">
-            Try: "AI chatbot for customer support" or "blog with newsletter signup"
-          </p>
-        </motion.div>
+
+          {/* Right Column */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: [0.19, 1, 0.22, 1] as [number, number, number, number] }}
+            className="w-full md:w-[45%]"
+          >
+            <div className="rounded-2xl overflow-hidden shadow-md">
+              <img
+                src="/hero-builder.jpg"
+                alt="Builder at work"
+                className="w-full h-auto md:h-[420px] lg:h-[480px] object-cover"
+              />
+            </div>
+          </motion.div>
+        </div>
       </div>
 
       {/* Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.4 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
+        transition={{ delay: 1.2, duration: 0.4 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
       >
         <ChevronDown className="w-6 h-6 text-charcoal animate-scroll-bounce opacity-40" />
       </motion.div>
