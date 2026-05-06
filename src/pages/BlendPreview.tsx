@@ -365,7 +365,7 @@ function getScoresArray(project: Project): number[] {
     project.scores.securityEase,
     project.scores.communityVitality,
     project.scores.innovation,
-    project.scores.ecosystem,
+    project.scores.blendability,
     project.scores.business,
     project.scores.aiNative,
   ]
@@ -728,18 +728,22 @@ export default function BlendPreview() {
   useEffect(() => {
     if (step !== 2) return
 
-    const timer = setInterval(() => {
-      setAnalysisIndex((prev) => {
-        if (prev >= ANALYSIS_STEPS.length - 1) {
-          clearInterval(timer)
-          setTimeout(() => setStep(3), 400)
-          return prev
-        }
-        return prev + 1
-      })
-    }, 1500)
+    let current = 0
+    const timers: ReturnType<typeof setTimeout>[] = []
 
-    return () => clearInterval(timer)
+    const advance = () => {
+      if (current < ANALYSIS_STEPS.length - 1) {
+        current += 1
+        setAnalysisIndex(current)
+        timers.push(setTimeout(advance, 1500))
+      } else {
+        timers.push(setTimeout(() => setStep(3), 600))
+      }
+    }
+
+    timers.push(setTimeout(advance, 1500))
+
+    return () => timers.forEach(clearTimeout)
   }, [step])
 
   // Auto-advance if all steps done
@@ -752,9 +756,15 @@ export default function BlendPreview() {
 
   const matchedProjects = useMemo(() => {
     if (!matchedPreset) return []
-    return matchedPreset.projects
+    const found = matchedPreset.projects
       .map((id) => findProjectById(id))
       .filter(Boolean) as Project[]
+    // Fallback: if no projects found, use first 4 from projects array
+    if (found.length === 0) {
+      console.warn('No projects found for preset, using fallback')
+      return projects.slice(0, 4)
+    }
+    return found
   }, [matchedPreset])
 
   const currentConfig = useMemo(() => {
@@ -803,7 +813,7 @@ export default function BlendPreview() {
         >
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-coral-light border border-warm-coral/20 text-warm-coral text-label font-medium">
             <Sparkles className="w-3.5 h-3.5" />
-            AI_Hues Blend Engine
+            AIHues Blend Engine
           </span>
         </motion.div>
 
@@ -1284,7 +1294,7 @@ export default function BlendPreview() {
 
   return (
     <div className="bg-warm-off-white min-h-[100dvh]">
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {step === 1 && Step1}
         {step === 2 && Step2}
         {step === 3 && Step3}

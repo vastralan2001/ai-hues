@@ -11,7 +11,7 @@ const featuredStory = {
   builderName: 'Sarah K.',
   builderRole: 'Non-technical founder, Austin TX',
   quote:
-    'I had zero coding experience but knew exactly what I wanted to build. AI_Hues pointed me to Supabase and Next.js, and I had my MVP in 3 weeks.',
+    'I had zero coding experience but knew exactly what I wanted to build. AIHues pointed me to Supabase and Next.js, and I had my MVP in 3 weeks.',
   tools: ['Next.js', 'Supabase', 'Tailwind CSS', 'Vercel'],
   metrics: [
     { label: 'Active Users', value: '10K' },

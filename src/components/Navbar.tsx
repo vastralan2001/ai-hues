@@ -41,18 +41,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-0 no-underline">
           <span className="font-heading font-semibold text-[20px] text-charcoal">
-            AI_H
-          </span>
-          <span
-            className="inline-block rounded-full mx-[1px]"
-            style={{
-              width: 8,
-              height: 8,
-              backgroundColor: '#E07A5F',
-            }}
-          />
-          <span className="font-heading font-semibold text-[20px] text-charcoal">
-            ues
+            AIHues
           </span>
         </Link>
 

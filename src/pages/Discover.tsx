@@ -90,7 +90,7 @@ function scoreArrayFromProject(p: Project): number[] {
     p.scores.securityEase,
     p.scores.innovation,
     p.scores.communityVitality,
-    p.scores.ecosystem,
+    p.scores.blendability,
     p.scores.business,
     p.scores.aiNative,
   ]
@@ -100,7 +100,7 @@ const DIMENSION_LABELS: Record<string, string> = {
   securityEase: 'Security & Ease',
   innovation: 'Innovation',
   communityVitality: 'Community',
-  ecosystem: 'Ecosystem',
+  blendability: 'Blendability',
   business: 'Business',
   aiNative: 'AI Native',
 }
@@ -672,7 +672,7 @@ function ProjectCard({ project }: { project: Project }) {
       ? '#E07A5F'
       : topDimName === 'communityVitality'
       ? '#81B29A'
-      : topDimName === 'ecosystem'
+      : topDimName === 'blendability'
       ? '#B8A9C9'
       : topDimName === 'business'
       ? '#E9C46A'

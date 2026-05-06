@@ -53,7 +53,7 @@ const MOCK_COMMENTS = [
     avatar: 'S',
     avatarColor: '#C8553D',
     date: '1 month ago',
-    content: 'This is the backbone of my PetPals app. Zero to MVP in 3 weeks. The AI_Hues score helped me convince my co-founder that this was the right choice.',
+    content: 'This is the backbone of my PetPals app. Zero to MVP in 3 weeks. The AIHues score helped me convince my co-founder that this was the right choice.',
     likes: 67,
     replies: 8,
     liked: true,

@@ -1,5 +1,5 @@
 // ============================================================
-// AI_Hues Project Archetype System
+// AIHues Project Archetype System
 // 基于六维评分的项目性格标签体系
 // 用于传播和社交分享
 // ============================================================
@@ -29,7 +29,7 @@ export const ARCHETYPES: Record<string, ProjectArchetype> = {
     emoji: '🌑',
     tagline: '存在于 GitHub 的量子叠加态中',
     description:
-      '你存在于 GitHub 的量子叠加态中——说是项目吧，只有 init commit；说不是吧，确实占了一个 repo 名。你的安全策略是"没人会攻击我因为没人知道我存在"，创新度体现在文件夹命名艺术上，社区活跃度约等于单机游戏。生态融合？你连 package.json 都还没生成。商业潜力目前为负（域名费还没摊销），AI 原生程度取决于你有没有用 Copilot 写那段 README。但别灰心，所有大神都是从 VOID 开始的，除了那些直接从 GOD-M 开始的。',
+      '你存在于 GitHub 的量子叠加态中——说是项目吧，只有 init commit；说不是吧，确实占了一个 repo 名。你的安全策略是"没人会攻击我因为没人知道我存在"，创新度体现在文件夹命名艺术上，社区活跃度约等于单机游戏。可混合性？你连 package.json 都还没生成。商业潜力目前为负（域名费还没摊销），AI 原生程度取决于你有没有用 Copilot 写那段 README。但别灰心，所有大神都是从 VOID 开始的，除了那些直接从 GOD-M 开始的。',
     shortDesc: '所有大神都是从这里开始的',
     color: '#6B7280',
     bgColor: '#F3F4F6',
@@ -45,7 +45,7 @@ export const ARCHETYPES: Record<string, ProjectArchetype> = {
     emoji: '🏰',
     tagline: '开源界的瑞士银行保险库',
     description:
-      '你是开源界的瑞士银行保险库，代码审计比论文查重还严，默认配置就能过等保三级。问题是——你安全到连用户都进不来了。文档像密码学论文，安装需要献祭一只山羊。社区？那是潜在攻击向量，必须最小化。生态融合被视为"扩大攻击面"，商业变现靠卖安全咨询，AI 对你来说是另一种需要防御的注入攻击。你可能是某个加密算法库，或者一个让 DevOps 做噩梦的 SELinux 配置工具。',
+      '你是开源界的瑞士银行保险库，代码审计比论文查重还严，默认配置就能过等保三级。问题是——你安全到连用户都进不来了。文档像密码学论文，安装需要献祭一只山羊。社区？那是潜在攻击向量，必须最小化。可混合性被视为"扩大攻击面"，商业变现靠卖安全咨询，AI 对你来说是另一种需要防御的注入攻击。你可能是某个加密算法库，或者一个让 DevOps 做噩梦的 SELinux 配置工具。',
     shortDesc: '安全到连用户都进不来',
     color: '#5E81AC',
     bgColor: '#E8EDF3',
@@ -93,7 +93,7 @@ export const ARCHETYPES: Record<string, ProjectArchetype> = {
     emoji: '🔧',
     tagline: '开源世界的 duct tape',
     description:
-      '你是开源世界的 duct tape——不性感，不炫酷，但所有东西坏了都先想到你。你可能是一个日志库、一个 HTTP 客户端、或者一个 JSON 解析器。安全方面你稳如老狗（因为已经用了二十年），创新方面你稳如老狗（因为还是二十年前的 API），社区方面你稳如老狗（因为所有老狗都在用）。生态融合是你的本职工作，商业潜力是你的副业（AWS 可能偷偷集成你），AI 时代你被封装成了某个 Python 包的依赖。你像空气，平时感觉不到，没了全得死。',
+      '你是开源世界的 duct tape——不性感，不炫酷，但所有东西坏了都先想到你。你可能是一个日志库、一个 HTTP 客户端、或者一个 JSON 解析器。安全方面你稳如老狗（因为已经用了二十年），创新方面你稳如老狗（因为还是二十年前的 API），社区方面你稳如老狗（因为所有老狗都在用）。可混合性是你的本职工作，商业潜力是你的副业（AWS 可能偷偷集成你），AI 时代你被封装成了某个 Python 包的依赖。你像空气，平时感觉不到，没了全得死。',
     shortDesc: '平时感觉不到，没了全得死',
     color: '#81B29A',
     bgColor: '#EEF5F0',
@@ -125,7 +125,7 @@ export const ARCHETYPES: Record<string, ProjectArchetype> = {
     emoji: '🤖',
     tagline: '精致的提示词工程',
     description:
-      '你是一个精致的提示词工程，外面包了一层 React。你的核心创新是"把 GPT-4 的接口换成了 Discord bot"，安全策略是"相信 OpenAI 不会偷数据"，社区靠 AI hype 吸引来的好奇宝宝，生态融合体现为你支持了 Slack、Telegram 和飞书三个平台，商业计划书第 18 页写着"等 OpenAI 降价就盈利"。你是 2023–2026 年 GitHub 上增长最快的物种，像当年的区块链一样，每个 repo 都声称要"revolutionize"，但大部分会在下个模型发布时暴毙。',
+      '你是一个精致的提示词工程，外面包了一层 React。你的核心创新是"把 GPT-4 的接口换成了 Discord bot"，安全策略是"相信 OpenAI 不会偷数据"，社区靠 AI hype 吸引来的好奇宝宝，可混合性体现为你支持了 Slack、Telegram 和飞书三个平台，商业计划书第 18 页写着"等 OpenAI 降价就盈利"。你是 2023–2026 年 GitHub 上增长最快的物种，像当年的区块链一样，每个 repo 都声称要"revolutionize"，但大部分会在下个模型发布时暴毙。',
     shortDesc: '等 OpenAI 降价就盈利',
     color: '#00BCD4',
     bgColor: '#E0F7FA',
@@ -141,7 +141,7 @@ export const ARCHETYPES: Record<string, ProjectArchetype> = {
     emoji: '🎓',
     tagline: '诞生于顶会论文的附录',
     description:
-      '你诞生于某顶会论文的附录代码，作者是两个 PhD 和一个快要毕业的博士后。代码质量极高（因为导师要求可复现），安全考虑周全（因为 IRB 审查过了），创新度拉满（因为是 SOTA）。但文档只有论文 PDF，安装需要特定版本的 CUDA 和一颗虔诚的心。社区由引用了这篇论文的其他研究者组成，生态融合度取决于有没有人用 PyTorch 重写，商业潜力为 0（作者去大厂了），AI 原生？你就是 AI 本身。你像一颗流星，照亮了学术天空，然后坠落在"代码不再维护"的沙漠里。',
+      '你诞生于某顶会论文的附录代码，作者是两个 PhD 和一个快要毕业的博士后。代码质量极高（因为导师要求可复现），安全考虑周全（因为 IRB 审查过了），创新度拉满（因为是 SOTA）。但文档只有论文 PDF，安装需要特定版本的 CUDA 和一颗虔诚的心。社区由引用了这篇论文的其他研究者组成，可混合性度取决于有没有人用 PyTorch 重写，商业潜力为 0（作者去大厂了），AI 原生？你就是 AI 本身。你像一颗流星，照亮了学术天空，然后坠落在"代码不再维护"的沙漠里。',
     shortDesc: '照亮学术天空的流星',
     color: '#3F51B5',
     bgColor: '#E8EAF6',
@@ -224,7 +224,7 @@ interface DimensionScores {
   securityEase: number
   innovation: number
   communityVitality: number
-  ecosystem: number
+  blendability: number
   business: number
   aiNative: number
 }
@@ -240,7 +240,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 90,
       innovation: 90,
       communityVitality: 90,
-      ecosystem: 90,
+      blendability: 90,
       business: 90,
       aiNative: 90,
     },
@@ -248,7 +248,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 85,
       innovation: 85,
       communityVitality: 85,
-      ecosystem: 85,
+      blendability: 85,
       business: 85,
       aiNative: 85,
     },
@@ -258,7 +258,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 20,
       innovation: 20,
       communityVitality: 15,
-      ecosystem: 15,
+      blendability: 15,
       business: 10,
       aiNative: 10,
     },
@@ -266,7 +266,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 40,
       innovation: 40,
       communityVitality: 35,
-      ecosystem: 35,
+      blendability: 35,
       business: 30,
       aiNative: 25,
     },
@@ -276,7 +276,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 95,
       innovation: 40,
       communityVitality: 35,
-      ecosystem: 50,
+      blendability: 50,
       business: 55,
       aiNative: 30,
     },
@@ -287,7 +287,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 45,
       innovation: 95,
       communityVitality: 40,
-      ecosystem: 35,
+      blendability: 35,
       business: 45,
       aiNative: 50,
     },
@@ -298,7 +298,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 50,
       innovation: 65,
       communityVitality: 95,
-      ecosystem: 55,
+      blendability: 55,
       business: 60,
       aiNative: 45,
     },
@@ -309,18 +309,18 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 70,
       innovation: 45,
       communityVitality: 70,
-      ecosystem: 95,
+      blendability: 95,
       business: 65,
       aiNative: 40,
     },
-    thresholds: { ecosystem: 88 },
+    thresholds: { blendability: 88 },
   },
   UNIC: {
     weights: {
       securityEase: 75,
       innovation: 60,
       communityVitality: 75,
-      ecosystem: 80,
+      blendability: 80,
       business: 95,
       aiNative: 55,
     },
@@ -331,7 +331,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 50,
       innovation: 70,
       communityVitality: 65,
-      ecosystem: 60,
+      blendability: 60,
       business: 50,
       aiNative: 95,
     },
@@ -342,7 +342,7 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 65,
       innovation: 88,
       communityVitality: 35,
-      ecosystem: 45,
+      blendability: 45,
       business: 30,
       aiNative: 75,
     },
@@ -353,14 +353,14 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 55,
       innovation: 75,
       communityVitality: 78,
-      ecosystem: 50,
+      blendability: 50,
       business: 40,
       aiNative: 45,
     },
-    // MEME = 总分中等(65-80) + Community波动大(高但Ecosystem低)
+    // MEME = 总分中等(65-80) + Community波动大(高但Blendability低)
     thresholds: {
       communityVitality: 75,
-      ecosystem: 60,
+      blendability: 60,
       innovation: 70,
     },
   },
@@ -369,11 +369,11 @@ const ARCHETYPE_PROFILES: Record<
       securityEase: 15,
       innovation: 70,
       communityVitality: 40,
-      ecosystem: 20,
+      blendability: 20,
       business: 35,
       aiNative: 60,
     },
-    thresholds: { securityEase: 35, ecosystem: 35 },
+    thresholds: { securityEase: 35, blendability: 35 },
   },
 }
 
@@ -386,7 +386,7 @@ function manhattanDistance(
     Math.abs(scores.securityEase - profile.securityEase) +
     Math.abs(scores.innovation - profile.innovation) +
     Math.abs(scores.communityVitality - profile.communityVitality) +
-    Math.abs(scores.ecosystem - profile.ecosystem) +
+    Math.abs(scores.blendability - profile.blendability) +
     Math.abs(scores.business - profile.business) +
     Math.abs(scores.aiNative - profile.aiNative)
   )
@@ -415,7 +415,7 @@ export function classifyProject(
     scores.securityEase > 85 &&
     scores.innovation > 85 &&
     scores.communityVitality > 85 &&
-    scores.ecosystem > 85 &&
+    scores.blendability > 85 &&
     scores.business > 85 &&
     scores.aiNative > 85
   ) {
@@ -431,7 +431,7 @@ export function classifyProject(
     scores.securityEase < 50 &&
     scores.innovation < 50 &&
     scores.communityVitality < 45 &&
-    scores.ecosystem < 45 &&
+    scores.blendability < 45 &&
     scores.business < 40 &&
     scores.aiNative < 40
   ) {
@@ -443,7 +443,7 @@ export function classifyProject(
   }
 
   // WILD: Security < 40 AND Ecosystem < 40
-  if (scores.securityEase < 40 && scores.ecosystem < 40) {
+  if (scores.securityEase < 40 && scores.blendability < 40) {
     return {
       archetype: ARCHETYPES['WILD'],
       distance: 0,

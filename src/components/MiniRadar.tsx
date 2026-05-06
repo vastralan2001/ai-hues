@@ -4,7 +4,7 @@ const DIMENSION_COLORS = [
   '#5E81AC', // Security & Ease
   '#81B29A', // Community Vitality
   '#E07A5F', // Innovation
-  '#B8A9C9', // Ecosystem
+  '#B8A9C9', // Blendability
   '#E9C46A', // Business Potential
   '#C8553D', // AI Native
 ]

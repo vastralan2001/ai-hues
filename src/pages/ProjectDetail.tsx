@@ -47,7 +47,7 @@ function ArchetypeBadge({ project }: { project: ProjectDetailData }) {
     securityEase: project.securityEase.score,
     innovation: project.innovation.score,
     communityVitality: project.communityVitality.score,
-    ecosystem: project.ecosystem.score,
+    blendability: project.blendability.score,
     business: project.business.score,
     aiNative: project.aiNative.score,
   }

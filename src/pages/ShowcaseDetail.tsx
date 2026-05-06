@@ -22,7 +22,7 @@ const featuredStory = {
   builderName: 'Sarah K.',
   builderRole: 'Non-technical founder, Austin TX',
   quote:
-    'I had zero coding experience but knew exactly what I wanted to build. AI_Hues pointed me to Supabase and Next.js, and I had my MVP in 3 weeks.',
+    'I had zero coding experience but knew exactly what I wanted to build. AIHues pointed me to Supabase and Next.js, and I had my MVP in 3 weeks.',
   tools: ['Next.js', 'Supabase', 'Tailwind CSS', 'Vercel'],
   metrics: [
     { label: 'Active Users', value: '10K' },
@@ -175,7 +175,7 @@ const storyContents: Record<number, string> = {
 
 <p>The only problem? Sarah had never written a line of code in her life. She had spent ten years in marketing and knew how to build a brand, design user experiences, and grow a community. But turning her vision into a working product felt like an insurmountable barrier. She had spoken to three development agencies, all of whom quoted timelines of 4-6 months and budgets starting at $80,000.</p>
 
-<p>That is when she discovered AI_Hues. She described her idea — a social platform where pet owners could create profiles for their pets, share photos, find local veterinary services, and organize meetups. The AI recommended Next.js for the frontend (because of its excellent image optimization and SEO capabilities), Supabase for the backend (providing authentication, database, and storage in one), and Vercel for effortless deployment.</p>
+<p>That is when she discovered AIHues. She described her idea — a social platform where pet owners could create profiles for their pets, share photos, find local veterinary services, and organize meetups. The AI recommended Next.js for the frontend (because of its excellent image optimization and SEO capabilities), Supabase for the backend (providing authentication, database, and storage in one), and Vercel for effortless deployment.</p>
 
 <p>Sarah followed the guided tutorials step by step. The AI helped her scaffold the project, set up authentication, and design the database schema. When she got stuck on the image upload feature, the community suggested using Supabase Storage with automatic resizing. Within three weeks, she had a working MVP with user profiles, photo feeds, and a vet directory.</p>
 
@@ -185,7 +185,7 @@ const storyContents: Record<number, string> = {
 
 <p>His technical skills were limited to HTML and CSS — enough to prototype interfaces, but not enough to build a production application with real-time collaboration. He had heard about the JAMstack ecosystem and was curious whether modern tools could bridge the gap between his design skills and a shipped product.</p>
 
-<p>Marco turned to AI_Hues to find the right stack for his vision. The AI recommended Astro as the foundation — a static site generator that ships zero JavaScript by default, which meant pages would load incredibly fast. For real-time collaboration, Supabase provided the perfect backend with its PostgreSQL database and automatic real-time subscriptions. Tailwind CSS completed the stack, letting Marco translate his design vision into a polished UI with utility classes he could learn quickly.</p>
+<p>Marco turned to AIHues to find the right stack for his vision. The AI recommended Astro as the foundation — a static site generator that ships zero JavaScript by default, which meant pages would load incredibly fast. For real-time collaboration, Supabase provided the perfect backend with its PostgreSQL database and automatic real-time subscriptions. Tailwind CSS completed the stack, letting Marco translate his design vision into a polished UI with utility classes he could learn quickly.</p>
 
 <p>The build process took six weeks of evenings and weekends. Marco leveraged his design expertise to create a beautiful, minimal interface that users immediately loved. He integrated the TipTap editor for rich text, used Supabase\'s row-level security for data protection, and implemented optimistic UI updates for a snappy user experience.</p>
 
@@ -195,7 +195,7 @@ const storyContents: Record<number, string> = {
 
 <p>The challenge was that Jen had no technical background and a very limited budget. She had saved $5,000 to start her new venture, but that would not go far if she needed to hire developers. She started learning JavaScript on her own, spending early mornings and late nights working through online courses. After three months, she felt ready to build something real.</p>
 
-<p>Jen used AI_Hues to plan her stack. The AI recommended Next.js for its built-in SEO capabilities — critical for a marketplace that needed to rank in local search results. Stripe was the obvious choice for payment processing, with its robust APIs and comprehensive documentation. Vercel handled deployment with zero configuration, letting Jen focus on building features rather than managing infrastructure.</p>
+<p>Jen used AIHues to plan her stack. The AI recommended Next.js for its built-in SEO capabilities — critical for a marketplace that needed to rank in local search results. Stripe was the obvious choice for payment processing, with its robust APIs and comprehensive documentation. Vercel handled deployment with zero configuration, letting Jen focus on building features rather than managing infrastructure.</p>
 
 <p>Building ShopLocal took about two months of dedicated work. Jen implemented vendor profiles, product listings, a search function with location filtering, and a checkout flow powered by Stripe Connect. The most rewarding part was watching local business owners light up when they saw their products listed online for the first time.</p>
 
@@ -205,7 +205,7 @@ const storyContents: Record<number, string> = {
 
 <p>With a background in product management, Alex knew exactly what features he wanted and how the user experience should flow. He had basic programming knowledge from his computer science minor in college, but had never built a mobile app. The mobile development landscape felt overwhelming — should he learn Swift for iOS and Kotlin for Android, or was there a better way?</p>
 
-<p>AI_Hues helped Alex navigate the cross-platform development world. The AI recommended React Native, which let him build for both iOS and Android using the JavaScript he already knew. Firebase provided the backend infrastructure — real-time database for workout data, authentication for user accounts, and cloud functions for server-side logic. Expo streamlined the entire development process with its managed workflow and over-the-air updates.</p>
+<p>AIHues helped Alex navigate the cross-platform development world. The AI recommended React Native, which let him build for both iOS and Android using the JavaScript he already knew. Firebase provided the backend infrastructure — real-time database for workout data, authentication for user accounts, and cloud functions for server-side logic. Expo streamlined the entire development process with its managed workflow and over-the-air updates.</p>
 
 <p>Building FitTrack took about ten weeks of focused development. Alex started with the core workout logger, then added progress charts using React Native charting libraries, social features for following friends and sharing workouts, and a leaderboard to encourage friendly competition. The Firebase real-time sync meant users could start a workout on their phone and finish it on their tablet seamlessly.</p>
 
@@ -215,7 +215,7 @@ const storyContents: Record<number, string> = {
 
 <p>Her vision for DevBlog was specific: markdown support with live preview, syntax highlighting for code blocks, newsletter subscription management, and fast page loads. As an experienced technologist, Priya could have built this with any number of tools, but she wanted to demonstrate that a lean, modern stack could deliver professional results.</p>
 
-<p>She used AI_Hues to validate her architecture choices. The AI recommended 11ty (Eleventy) for static site generation — simple, flexible, and incredibly fast. Cloudflare Pages provided edge deployment from 300+ locations, ensuring sub-second load times globally. Directus served as the headless CMS, giving Priya a beautiful admin interface for content management while outputting clean APIs for the static build process.</p>
+<p>She used AIHues to validate her architecture choices. The AI recommended 11ty (Eleventy) for static site generation — simple, flexible, and incredibly fast. Cloudflare Pages provided edge deployment from 300+ locations, ensuring sub-second load times globally. Directus served as the headless CMS, giving Priya a beautiful admin interface for content management while outputting clean APIs for the static build process.</p>
 
 <p>The build took four weeks of weekend work. Priya created a custom 11ty theme optimized for technical content, integrated Prism.js for syntax highlighting, built a newsletter subscription system using Cloudflare Workers and a mailing list API, and implemented an RSS feed generator. The result was a blazing-fast blog platform that scored 100/100 on all Lighthouse metrics.</p>
 
@@ -225,7 +225,7 @@ const storyContents: Record<number, string> = {
 
 <p>The emergence of large language models opened up possibilities that did not exist before. Tom wondered: could AI analyze task descriptions, understand dependencies and urgency, and recommend an optimal order of execution? He had some coding experience from building simple websites, but implementing AI features felt like uncharted territory.</p>
 
-<p>AI_Hues guided Tom toward LangChain — a framework that makes it easy to build applications with large language models. Next.js provided the full-stack foundation with API routes for AI processing and server-side rendering for a fast UI. Prisma served as the type-safe ORM for database operations, making it easy to query and update task data without writing raw SQL.</p>
+<p>AIHues guided Tom toward LangChain — a framework that makes it easy to build applications with large language models. Next.js provided the full-stack foundation with API routes for AI processing and server-side rendering for a fast UI. Prisma served as the type-safe ORM for database operations, making it easy to query and update task data without writing raw SQL.</p>
 
 <p>Building TaskMaster was a journey of discovery. Tom started with a basic task CRUD application, then integrated LangChain to analyze task descriptions. He built a scoring algorithm that considered factors like deadline proximity, task complexity, dependency chains, and user energy levels. The AI would suggest daily priorities and even estimate how long each task would take based on historical data.</p>
 
@@ -235,9 +235,9 @@ const storyContents: Record<number, string> = {
 
 <p>What made Sarah\'s story remarkable was that she had absolutely no technical background. She had worked in human resources for eight years and her entire coding experience consisted of a single HTML course she took in college. But she was determined not to let that stop her. She started learning JavaScript on weekends, using free online resources and following along with tutorial videos.</p>
 
-<p>After three months of self-study, Sarah felt ready to build her MVP. She used AI_Hues to find the right tools for her skill level. The AI recommended Next.js for its excellent documentation and large community, Supabase for its all-in-one backend that eliminated the need to configure multiple services, and Vercel for its one-click deployments. The AI even helped her scaffold the initial project structure.</p>
+<p>After three months of self-study, Sarah felt ready to build her MVP. She used AIHues to find the right tools for her skill level. The AI recommended Next.js for its excellent documentation and large community, Supabase for its all-in-one backend that eliminated the need to configure multiple services, and Vercel for its one-click deployments. The AI even helped her scaffold the initial project structure.</p>
 
-<p>Sarah built PetPals over a single long weekend, fueled by coffee and determination. She implemented user authentication, pet profiles with photo uploads, a vet directory with ratings and reviews, and a playdate organizer. When she got stuck, the AI_Hues community pointed her toward helpful resources and code examples. By Monday morning, she had a working product.</p>
+<p>Sarah built PetPals over a single long weekend, fueled by coffee and determination. She implemented user authentication, pet profiles with photo uploads, a vet directory with ratings and reviews, and a playdate organizer. When she got stuck, the AIHues community pointed her toward helpful resources and code examples. By Monday morning, she had a working product.</p>
 
 <p>She shared PetPals in a local pet owner Facebook group and the response was immediate. Within 48 hours, she had 500 signups. Within a month, the platform had 5,000 active users. Pet owners loved having a dedicated space that was not diluted by other social media noise. Sarah\'s story has inspired hundreds of other non-technical founders to take the leap and build their own products.</p>`,
 
@@ -245,7 +245,7 @@ const storyContents: Record<number, string> = {
 
 <p>She envisioned a personal finance dashboard that was as beautiful as it was functional. Something that understood the creative lifestyle — tracking income from Etsy sales, Patreon subscriptions, freelance gigs, and gallery shows all in one place. Most finance tools assumed a steady paycheck; Lisa wanted to build something for the rest of us.</p>
 
-<p>Lisa had taught herself to code during the pandemic and was comfortable with JavaScript and React. She used AI_Hues to architect her finance stack. The AI recommended Payload CMS for its powerful content modeling capabilities — perfect for representing complex financial data structures. PostgreSQL provided the reliable, transactional database needed for financial records. Next.js handled the frontend with its excellent data fetching and React-based development model.</p>
+<p>Lisa had taught herself to code during the pandemic and was comfortable with JavaScript and React. She used AIHues to architect her finance stack. The AI recommended Payload CMS for its powerful content modeling capabilities — perfect for representing complex financial data structures. PostgreSQL provided the reliable, transactional database needed for financial records. Next.js handled the frontend with its excellent data fetching and React-based development model.</p>
 
 <p>Building FinanceFlow took about eight weeks. Lisa created beautiful D3.js visualizations for income breakdowns and spending trends, built automatic bank import functionality using Plaid integration, and implemented tax estimation features tailored for freelancers. The design was stunning — warm colors, organic shapes, and a user experience that felt more like a creative tool than a finance app.</p>
 
@@ -255,7 +255,7 @@ const storyContents: Record<number, string> = {
 
 <p>He dreamed of a tool that could bridge this gap — something that automatically converted Figma designs into production-ready React components. No more manual translation, no more pixel-pushing, no more "it looks different on the website" conversations. If designers could see their work instantly transformed into code, the entire workflow would change.</p>
 
-<p>James was a designer first, but had learned enough React to be dangerous. He used AI_Hues to explore the technical feasibility of his idea. The AI recommended React for the component library, the Figma API for design extraction, and the GitHub API for seamless code integration. Docker tied everything together, ensuring the conversion service ran consistently across environments.</p>
+<p>James was a designer first, but had learned enough React to be dangerous. He used AIHues to explore the technical feasibility of his idea. The AI recommended React for the component library, the Figma API for design extraction, and the GitHub API for seamless code integration. Docker tied everything together, ensuring the conversion service ran consistently across environments.</p>
 
 <p>The technical challenge was significant. James spent three months building the Figma-to-React conversion engine, handling everything from layout structures to typography scales, color tokens, and responsive breakpoints. He built a plugin that designers could run directly in Figma, and a web app where developers could review, customize, and export the generated components to their GitHub repositories.</p>
 

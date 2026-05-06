@@ -18,7 +18,7 @@ export interface ProjectDetailData {
   securityEase: DimensionScore
   innovation: DimensionScore
   communityVitality: DimensionScore
-  ecosystem: DimensionScore
+  blendability: DimensionScore
   business: DimensionScore
   aiNative: DimensionScore
   githubStars: string
@@ -46,7 +46,7 @@ export const DIMENSION_META = [
   { key: 'securityEase', label: 'Security & Ease', short: 'Security', weight: 20, color: '#5E81AC' },
   { key: 'innovation', label: 'Innovation', short: 'Innovation', weight: 15, color: '#E07A5F' },
   { key: 'communityVitality', label: 'Community Vitality', short: 'Community', weight: 20, color: '#81B29A' },
-  { key: 'ecosystem', label: 'Ecosystem', short: 'Ecosystem', weight: 15, color: '#B8A9C9' },
+  { key: 'ecosystem', label: 'Blendability', short: 'Blendability', weight: 15, color: '#B8A9C9' },
   { key: 'business', label: 'Business Potential', short: 'Business', weight: 15, color: '#E9C46A' },
   { key: 'aiNative', label: 'AI Native', short: 'AI Native', weight: 15, color: '#C8553D' },
 ] as const
@@ -55,7 +55,7 @@ export const DIMENSION_QUESTIONS: Record<string, string> = {
   securityEase: 'How secure and easy is it to use?',
   innovation: 'How innovative and unique is this project?',
   communityVitality: 'Is the community active and growing?',
-  ecosystem: 'Does it integrate well with other tools?',
+  blendability: 'Does it integrate well with other tools?',
   business: 'Can this drive real business value?',
   aiNative: 'How deeply integrated with AI capabilities?',
 }
@@ -74,7 +74,7 @@ export function getProjectScoresArray(project: ProjectDetailData): number[] {
     project.securityEase.score,
     project.communityVitality.score,
     project.innovation.score,
-    project.ecosystem.score,
+    project.blendability.score,
     project.business.score,
     project.aiNative.score,
   ]
@@ -154,7 +154,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Regular community calls and blog updates',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 90,
       evidence: [
         'Native SDKs for JS, Dart, Python, Swift, Kotlin',
@@ -260,11 +260,11 @@ export const projectDetails: Record<string, ProjectDetailData> = {
       score: 94,
       evidence: [
         '127K+ GitHub stars, fastest-growing React meta-framework',
-        'Massive ecosystem: 5000+ tutorials and courses',
+        'Massive blendability: 5000+ tutorials and courses',
         'Vercel team and community are highly responsive',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 96,
       evidence: [
         'Deep integration with React, Tailwind, Prisma, Auth.js',
@@ -374,7 +374,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Enterprise support tier available for larger teams',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 72,
       evidence: [
         'GraphQL and REST APIs auto-generated',
@@ -485,10 +485,10 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Active core team at Meta with regular releases',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 98,
       evidence: [
-        'Largest npm ecosystem: 500K+ related packages',
+        'Largest npm blendability: 500K+ related packages',
         'Works with Next.js, Vite, Remix, Gatsby, and more',
         'Native mobile via React Native extends reach massively',
       ],
@@ -586,7 +586,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Very active ecosystem with Nuxt, Vuetify, and Quasar',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 85,
       evidence: [
         'Official routers, state management, and devtools maintained by core team',
@@ -687,7 +687,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Active core team with frequent releases and blog posts',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 94,
       evidence: [
         'Tailwind UI provides 500+ professionally designed components',
@@ -788,7 +788,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Active community creating blocks, charts, and registry add-ons',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 82,
       evidence: [
         'Integrates with Next.js, Vite, Remix, and Astro',
@@ -889,7 +889,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Large but slowly declining as developers move to modern alternatives',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 92,
       evidence: [
         'Largest middleware ecosystem of any Node.js framework',
@@ -990,7 +990,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Huge community creating tutorials, courses, and extensions',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 78,
       evidence: [
         'Works with SQLAlchemy, Tortoise ORM, and Beanie',
@@ -1091,7 +1091,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Thousands of third-party packages and extensive documentation',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 90,
       evidence: [
         'Django REST Framework is the gold standard for Python APIs',
@@ -1192,7 +1192,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Vibrant ecosystem of tools, hosted services, and extensions',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 95,
       evidence: [
         'Works with every ORM and query builder in existence',
@@ -1293,7 +1293,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Active community forums and local user groups worldwide',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 85,
       evidence: [
         'Native drivers for every major language',
@@ -1394,7 +1394,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Massive ecosystem of tools built around containers',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 96,
       evidence: [
         'Every cloud provider offers native container hosting',
@@ -1495,7 +1495,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'KubeCon is one of the largest developer conferences globally',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 96,
       evidence: [
         'Helm, ArgoCD, Istio, Prometheus — the CNCF ecosystem is vast',
@@ -1596,7 +1596,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Active Google team with quarterly releases',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 94,
       evidence: [
         'TensorFlow Lite for mobile, TensorFlow.js for browsers',
@@ -1697,7 +1697,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Meta continues heavy investment in development',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 90,
       evidence: [
         'Hugging Face Transformers is built on PyTorch',
@@ -1798,7 +1798,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Hundreds of community integrations added monthly',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 92,
       evidence: [
         'LangServe deploys chains as REST APIs',
@@ -1899,7 +1899,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Pub.dev has 30K+ packages and growing rapidly',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 82,
       evidence: [
         'Firebase integration provides backend services out of the box',
@@ -2000,7 +2000,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Strong Meta commitment with dedicated core team',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 90,
       evidence: [
         'Expo ecosystem provides push notifications, auth, and payments',
@@ -2101,7 +2101,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Regular releases and transparent public roadmap',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 80,
       evidence: [
         'Works with PostgreSQL, MySQL, SQLite, SQL Server, MongoDB',
@@ -2202,7 +2202,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Active open-source community with frequent releases',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 92,
       evidence: [
         'Client libraries for every programming language',
@@ -2303,7 +2303,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Active core team led by Pooya Parsa',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 82,
       evidence: [
         '200+ Nuxt modules for CMS, auth, SEO, and analytics',
@@ -2404,7 +2404,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Very active Discord with frequent community events',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 78,
       evidence: [
         '200+ integrations for React, Vue, Svelte, Tailwind, and more',
@@ -2505,7 +2505,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Smaller community than React/Vue but highly engaged',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 68,
       evidence: [
         'Svelte ecosystem is smaller than React or Vue',
@@ -2606,7 +2606,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Strong hype cycle — sustained growth will be the test',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 65,
       evidence: [
         'Works with most npm packages via compatibility layer',
@@ -2707,7 +2707,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Used by Nuxt, SvelteKit, Astro, and many more frameworks',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 90,
       evidence: [
         'Official plugins for TypeScript, PWA, SSR, and visualizer',
@@ -2808,7 +2808,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Widely adopted in production across many React projects',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 76,
       evidence: [
         'Works with React, Vue, and vanilla JS',
@@ -2909,7 +2909,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Widely adopted in the TypeScript full-stack community',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 75,
       evidence: [
         'Works with Next.js, Express, Fastify, and Fetch API',
@@ -3010,7 +3010,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Regular releases with WebGPU and performance improvements',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 85,
       evidence: [
         'Drei provides 120+ useful helpers for React Three Fiber',
@@ -3111,7 +3111,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Widely used in portfolio sites and product demos',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 76,
       evidence: [
         'Works with any React project (Next.js, Vite, Remix)',
@@ -3212,7 +3212,7 @@ export const projectDetails: Record<string, ProjectDetailData> = {
         'Most-used AI SDK by a significant margin',
       ],
     },
-    ecosystem: {
+    blendability: {
       score: 85,
       evidence: [
         'Works with Next.js, Express, Python Flask/Django, and more',

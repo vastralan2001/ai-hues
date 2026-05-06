@@ -61,7 +61,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-[#4A4A4A] flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-caption text-[#8A8A8A]">
-            &copy; {new Date().getFullYear()} AI_Hues. Made with care for builders everywhere.
+            &copy; {new Date().getFullYear()} AIHues. Made with care for builders everywhere.
           </p>
           <div className="flex items-center gap-4">
             <a href="#" className="text-[#8A8A8A] hover:text-white transition-colors duration-200" aria-label="GitHub">

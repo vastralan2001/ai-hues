@@ -583,7 +583,7 @@ function CTASection() {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.19, 1, 0.22, 1] as [number, number, number, number] }}
           className="text-body-lg text-muted-charcoal mt-4"
         >
-          Join thousands of non-technical founders who discovered their perfect open-source stack with AI_Hues.
+          Join thousands of non-technical founders who discovered their perfect open-source stack with AIHues.
         </motion.p>
 
         <motion.div

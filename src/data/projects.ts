@@ -16,7 +16,7 @@ export interface Project {
     securityEase: number
     innovation: number
     communityVitality: number
-    ecosystem: number
+    blendability: number
     business: number
     aiNative: number
   }
@@ -66,7 +66,7 @@ export const QUALITY_FILTERS = [
   { key: 'securityEase', label: 'Secure & Easy', icon: 'shield' },
   { key: 'communityVitality', label: 'Active Community', icon: 'users' },
   { key: 'innovation', label: 'Innovative', icon: 'check-circle' },
-  { key: 'ecosystem', label: 'Rich Ecosystem', icon: 'puzzle' },
+  { key: 'blendability', label: 'Rich Blendability', icon: 'puzzle' },
   { key: 'business', label: 'Business Ready', icon: 'trending-up' },
   { key: 'aiNative', label: 'AI Native', icon: 'graduation-cap' },
 ] as const
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-28',
     beginnerFriendly: true,
-    scores: { securityEase: 95, communityVitality: 96, innovation: 88, ecosystem: 98, business: 92, aiNative: 94 },
+    scores: { securityEase: 95, communityVitality: 96, innovation: 88, blendability: 98, business: 92, aiNative: 94 },
   },
   {
     id: 'vue',
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-25',
     beginnerFriendly: true,
-    scores: { securityEase: 92, communityVitality: 90, innovation: 90, ecosystem: 92, business: 88, aiNative: 90 },
+    scores: { securityEase: 92, communityVitality: 90, innovation: 90, blendability: 92, business: 88, aiNative: 90 },
   },
   {
     id: 'nextjs',
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-30',
     beginnerFriendly: true,
-    scores: { securityEase: 90, communityVitality: 88, innovation: 92, ecosystem: 90, business: 90, aiNative: 88 },
+    scores: { securityEase: 90, communityVitality: 88, innovation: 92, blendability: 90, business: 90, aiNative: 88 },
   },
   {
     id: 'tailwindcss',
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-20',
     beginnerFriendly: true,
-    scores: { securityEase: 96, communityVitality: 85, innovation: 92, ecosystem: 88, business: 90, aiNative: 82 },
+    scores: { securityEase: 96, communityVitality: 85, innovation: 92, blendability: 88, business: 90, aiNative: 82 },
   },
   {
     id: 'shadcn-ui',
@@ -150,7 +150,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-12-01',
     beginnerFriendly: true,
-    scores: { securityEase: 94, communityVitality: 78, innovation: 88, ecosystem: 85, business: 85, aiNative: 75 },
+    scores: { securityEase: 94, communityVitality: 78, innovation: 88, blendability: 85, business: 85, aiNative: 75 },
   },
   {
     id: 'express',
@@ -166,7 +166,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-10-15',
     beginnerFriendly: true,
-    scores: { securityEase: 90, communityVitality: 88, innovation: 85, ecosystem: 90, business: 85, aiNative: 88 },
+    scores: { securityEase: 90, communityVitality: 88, innovation: 85, blendability: 90, business: 85, aiNative: 88 },
   },
   {
     id: 'fastapi',
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-18',
     beginnerFriendly: true,
-    scores: { securityEase: 92, communityVitality: 82, innovation: 88, ecosystem: 85, business: 80, aiNative: 78 },
+    scores: { securityEase: 92, communityVitality: 82, innovation: 88, blendability: 85, business: 80, aiNative: 78 },
   },
   {
     id: 'django',
@@ -198,7 +198,7 @@ export const projects: Project[] = [
     license: 'BSD',
     lastUpdated: '2024-11-22',
     beginnerFriendly: true,
-    scores: { securityEase: 88, communityVitality: 90, innovation: 90, ecosystem: 88, business: 92, aiNative: 85 },
+    scores: { securityEase: 88, communityVitality: 90, innovation: 90, blendability: 88, business: 92, aiNative: 85 },
   },
   {
     id: 'postgresql',
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     license: 'PostgreSQL',
     lastUpdated: '2024-11-15',
     beginnerFriendly: false,
-    scores: { securityEase: 85, communityVitality: 92, innovation: 95, ecosystem: 90, business: 95, aiNative: 88 },
+    scores: { securityEase: 85, communityVitality: 92, innovation: 95, blendability: 90, business: 95, aiNative: 88 },
   },
   {
     id: 'mongodb',
@@ -230,7 +230,7 @@ export const projects: Project[] = [
     license: 'SSPL',
     lastUpdated: '2024-10-30',
     beginnerFriendly: false,
-    scores: { securityEase: 82, communityVitality: 88, innovation: 88, ecosystem: 88, business: 85, aiNative: 82 },
+    scores: { securityEase: 82, communityVitality: 88, innovation: 88, blendability: 88, business: 85, aiNative: 82 },
   },
   {
     id: 'docker',
@@ -246,7 +246,7 @@ export const projects: Project[] = [
     license: 'Apache-2.0',
     lastUpdated: '2024-11-29',
     beginnerFriendly: false,
-    scores: { securityEase: 88, communityVitality: 92, innovation: 90, ecosystem: 95, business: 90, aiNative: 90 },
+    scores: { securityEase: 88, communityVitality: 92, innovation: 90, blendability: 95, business: 90, aiNative: 90 },
   },
   {
     id: 'kubernetes',
@@ -262,7 +262,7 @@ export const projects: Project[] = [
     license: 'Apache-2.0',
     lastUpdated: '2024-11-26',
     beginnerFriendly: false,
-    scores: { securityEase: 82, communityVitality: 95, innovation: 88, ecosystem: 92, business: 88, aiNative: 85 },
+    scores: { securityEase: 82, communityVitality: 95, innovation: 88, blendability: 92, business: 88, aiNative: 85 },
   },
   {
     id: 'tensorflow',
@@ -278,7 +278,7 @@ export const projects: Project[] = [
     license: 'Apache-2.0',
     lastUpdated: '2024-11-21',
     beginnerFriendly: false,
-    scores: { securityEase: 80, communityVitality: 92, innovation: 88, ecosystem: 90, business: 90, aiNative: 85 },
+    scores: { securityEase: 80, communityVitality: 92, innovation: 88, blendability: 90, business: 90, aiNative: 85 },
   },
   {
     id: 'pytorch',
@@ -294,7 +294,7 @@ export const projects: Project[] = [
     license: 'BSD',
     lastUpdated: '2024-11-27',
     beginnerFriendly: false,
-    scores: { securityEase: 82, communityVitality: 90, innovation: 90, ecosystem: 88, business: 88, aiNative: 82 },
+    scores: { securityEase: 82, communityVitality: 90, innovation: 90, blendability: 88, business: 88, aiNative: 82 },
   },
   {
     id: 'langchain',
@@ -310,7 +310,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-30',
     beginnerFriendly: true,
-    scores: { securityEase: 85, communityVitality: 85, innovation: 75, ecosystem: 82, business: 70, aiNative: 80 },
+    scores: { securityEase: 85, communityVitality: 85, innovation: 75, blendability: 82, business: 70, aiNative: 80 },
   },
   {
     id: 'flutter',
@@ -326,7 +326,7 @@ export const projects: Project[] = [
     license: 'BSD',
     lastUpdated: '2024-11-24',
     beginnerFriendly: true,
-    scores: { securityEase: 90, communityVitality: 88, innovation: 88, ecosystem: 92, business: 85, aiNative: 85 },
+    scores: { securityEase: 90, communityVitality: 88, innovation: 88, blendability: 92, business: 85, aiNative: 85 },
   },
   {
     id: 'react-native',
@@ -342,7 +342,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-19',
     beginnerFriendly: true,
-    scores: { securityEase: 88, communityVitality: 85, innovation: 85, ecosystem: 88, business: 80, aiNative: 82 },
+    scores: { securityEase: 88, communityVitality: 85, innovation: 85, blendability: 88, business: 80, aiNative: 82 },
   },
   {
     id: 'supabase',
@@ -358,7 +358,7 @@ export const projects: Project[] = [
     license: 'Apache-2.0',
     lastUpdated: '2024-11-28',
     beginnerFriendly: true,
-    scores: { securityEase: 92, communityVitality: 80, innovation: 85, ecosystem: 85, business: 78, aiNative: 88 },
+    scores: { securityEase: 92, communityVitality: 80, innovation: 85, blendability: 85, business: 78, aiNative: 88 },
   },
   {
     id: 'prisma',
@@ -374,7 +374,7 @@ export const projects: Project[] = [
     license: 'Apache-2.0',
     lastUpdated: '2024-11-16',
     beginnerFriendly: true,
-    scores: { securityEase: 88, communityVitality: 78, innovation: 88, ecosystem: 82, business: 80, aiNative: 85 },
+    scores: { securityEase: 88, communityVitality: 78, innovation: 88, blendability: 82, business: 80, aiNative: 85 },
   },
   {
     id: 'redis',
@@ -390,7 +390,7 @@ export const projects: Project[] = [
     license: 'BSD',
     lastUpdated: '2024-10-20',
     beginnerFriendly: false,
-    scores: { securityEase: 85, communityVitality: 88, innovation: 92, ecosystem: 90, business: 90, aiNative: 82 },
+    scores: { securityEase: 85, communityVitality: 88, innovation: 92, blendability: 90, business: 90, aiNative: 82 },
   },
   {
     id: 'nuxt',
@@ -406,7 +406,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-23',
     beginnerFriendly: true,
-    scores: { securityEase: 88, communityVitality: 82, innovation: 85, ecosystem: 82, business: 80, aiNative: 78 },
+    scores: { securityEase: 88, communityVitality: 82, innovation: 85, blendability: 82, business: 80, aiNative: 78 },
   },
   {
     id: 'astro',
@@ -422,7 +422,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-17',
     beginnerFriendly: true,
-    scores: { securityEase: 92, communityVitality: 78, innovation: 85, ecosystem: 80, business: 82, aiNative: 75 },
+    scores: { securityEase: 92, communityVitality: 78, innovation: 85, blendability: 80, business: 82, aiNative: 75 },
   },
   {
     id: 'sveltekit',
@@ -438,7 +438,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-14',
     beginnerFriendly: true,
-    scores: { securityEase: 90, communityVitality: 80, innovation: 82, ecosystem: 78, business: 78, aiNative: 72 },
+    scores: { securityEase: 90, communityVitality: 80, innovation: 82, blendability: 78, business: 78, aiNative: 72 },
   },
   {
     id: 'bun',
@@ -454,7 +454,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-25',
     beginnerFriendly: false,
-    scores: { securityEase: 85, communityVitality: 75, innovation: 70, ecosystem: 82, business: 65, aiNative: 78 },
+    scores: { securityEase: 85, communityVitality: 75, innovation: 70, blendability: 82, business: 65, aiNative: 78 },
   },
   {
     id: 'vite',
@@ -470,7 +470,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-29',
     beginnerFriendly: true,
-    scores: { securityEase: 92, communityVitality: 85, innovation: 90, ecosystem: 88, business: 85, aiNative: 80 },
+    scores: { securityEase: 92, communityVitality: 85, innovation: 90, blendability: 88, business: 85, aiNative: 80 },
   },
   {
     id: 'zustand',
@@ -486,7 +486,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-10',
     beginnerFriendly: true,
-    scores: { securityEase: 88, communityVitality: 72, innovation: 85, ecosystem: 78, business: 80, aiNative: 70 },
+    scores: { securityEase: 88, communityVitality: 72, innovation: 85, blendability: 78, business: 80, aiNative: 70 },
   },
   {
     id: 'trpc',
@@ -502,7 +502,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-12',
     beginnerFriendly: false,
-    scores: { securityEase: 85, communityVitality: 75, innovation: 82, ecosystem: 75, business: 75, aiNative: 72 },
+    scores: { securityEase: 85, communityVitality: 75, innovation: 82, blendability: 75, business: 75, aiNative: 72 },
   },
   {
     id: 'threejs',
@@ -518,7 +518,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-20',
     beginnerFriendly: false,
-    scores: { securityEase: 88, communityVitality: 85, innovation: 90, ecosystem: 88, business: 85, aiNative: 75 },
+    scores: { securityEase: 88, communityVitality: 85, innovation: 90, blendability: 88, business: 85, aiNative: 75 },
   },
   {
     id: 'framer-motion',
@@ -534,7 +534,7 @@ export const projects: Project[] = [
     license: 'MIT',
     lastUpdated: '2024-11-15',
     beginnerFriendly: true,
-    scores: { securityEase: 90, communityVitality: 78, innovation: 88, ecosystem: 82, business: 80, aiNative: 70 },
+    scores: { securityEase: 90, communityVitality: 78, innovation: 88, blendability: 82, business: 80, aiNative: 70 },
   },
   {
     id: 'openai-sdk',
@@ -550,7 +550,7 @@ export const projects: Project[] = [
     license: 'Apache-2.0',
     lastUpdated: '2024-11-08',
     beginnerFriendly: true,
-    scores: { securityEase: 85, communityVitality: 82, innovation: 82, ecosystem: 85, business: 80, aiNative: 78 },
+    scores: { securityEase: 85, communityVitality: 82, innovation: 82, blendability: 85, business: 80, aiNative: 78 },
   },
 ]
 
@@ -559,7 +559,7 @@ export function calculateSpectrumScore(scores: Project['scores']): number {
     scores.securityEase * 0.20 +
     scores.communityVitality * 0.20 +
     scores.innovation * 0.15 +
-    scores.ecosystem * 0.15 +
+    scores.blendability * 0.15 +
     scores.business * 0.15 +
     scores.aiNative * 0.15
   )
@@ -595,7 +595,7 @@ export function filterByQuality(
         case 'innovation':
           return p.scores.innovation >= 80
         case 'ecosystem':
-          return p.scores.ecosystem >= 80
+          return p.scores.blendability >= 80
         case 'business':
           return p.scores.business >= 75
         case 'aiNative':
